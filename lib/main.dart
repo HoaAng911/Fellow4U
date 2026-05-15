@@ -1,14 +1,22 @@
-import 'package:fellow4u/Login_Screen.dart';
-import 'package:fellow4u/Screen1.dart';
-import 'package:fellow4u/TripDetail/TripDetail1.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/trip_provider.dart';
+import 'screens/auth/sign_in_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TripProvider()),
+        // Thêm các Provider khác ở đây
+      ],
+      child: const Fellow4UApp(),
+    ),
+  );
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class Fellow4UApp extends StatelessWidget {
+  const Fellow4UApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +24,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Fellow4U',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00CDB4)),
+        primarySwatch: Colors.teal,
         useMaterial3: true,
       ),
-      home: const TripDetail1(), // Chỉ định màn hình đầu tiên hiện lên
+      home: const SignInScreen(),
     );
   }
 }
